@@ -9,12 +9,13 @@ import NoteList from "../../../../components/NoteList/NoteList";
 import Pagination from "../../../../components/Pagination/Pagination";
 import Modal from "../../../../components/Modal/Modal";
 import NoteForm from "../../../../components/NoteForm/NoteForm";
+import { NoteTag } from "../../../../types/note";
 
 import { fetchNotes } from "../../../../lib/api";
 import css from "./NotesPage.module.css";
 
 type NotesClientProps = {
-  tag?: string;
+  tag?: NoteTag;
 };
 
 export default function NotesClient({ tag }: NotesClientProps) {

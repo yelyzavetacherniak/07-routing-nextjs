@@ -6,9 +6,6 @@ const NEXT_PUBLIC_NOTEHUB_TOKEN = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 
 export interface NotesResponse {
   notes: Note[];
-  page: number;
-  perPage: number;
-  total: number;
   totalPages: number;
 }
 
@@ -22,7 +19,7 @@ export async function fetchNotes(
   page: number,
   perPage: number,
   search?: string,
-  tag?: string
+  tag?: NoteTag
 ): Promise<NotesResponse> {
   const response = await axios.get<NotesResponse>(API_URL, {
     params: {
@@ -50,7 +47,7 @@ export async function deleteNote(id: string): Promise<Note> {
   return response.data;
 }
 
-export async function fetchNoteById(id: string) {
+export async function fetchNoteById(id: string): Promise<Note | null> {
   try {
     const { data } = await axios.get<Note>(`${API_URL}/${id}`, {
       headers: {

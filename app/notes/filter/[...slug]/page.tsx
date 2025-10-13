@@ -7,12 +7,13 @@ import NotesClient from "./Notes.client";
 import { fetchNotes } from "../../../../lib/api";
 
 type Props = {
-  params: Promise<{ tag?: string[] }>;
+  params: Promise<{ slug: string[] }>;
 };
 
 export default async function NotesPage({ params }: Props) {
-  const resolvedParams = await params;
-  const firstTag = resolvedParams.tag?.[0];
+  const { slug } = await params;
+
+  const firstTag = slug && slug[0] !== "All" ? slug[0] : undefined;
 
   const page = 1;
   const perPage = 12;

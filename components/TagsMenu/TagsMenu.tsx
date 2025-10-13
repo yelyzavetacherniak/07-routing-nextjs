@@ -20,6 +20,12 @@ export default function TagsMenu() {
       </button>
       {isOpen && (
         <ul className={css.menuList}>
+          <Link
+            href="/notes/filter/All"
+            className={css.menuLink}
+          >
+            All notes
+          </Link>
           {tags.map((tag) => (
             <li
               key={tag}

@@ -1,4 +1,4 @@
-import NotesClient from "../../notes/filter/[...tag]/Notes.client";
+import NotesClient from "./[...slug]/Notes.client";
 
 export default function FilterPage() {
   return <NotesClient />;

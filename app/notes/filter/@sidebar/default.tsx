@@ -18,7 +18,9 @@ export default async function SidebarNotes() {
         {tags.map((tag) => (
           <li key={tag}>
             <Link
-              href={tag === "All" ? `/notes/filter` : `/notes/filter/${tag}`}
+              href={
+                tag === "All" ? `/notes/filter/All` : `/notes/filter/${tag}`
+              }
               className={css.menuLink}
             >
               {tag}

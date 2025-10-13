@@ -8,7 +8,8 @@ import { fetchNoteById } from "../../../lib/api";
 import { Note } from "../../../types/note";
 
 export default function NoteDetails() {
-  const { noteId } = useParams<{ noteId: string }>();
+  const { id } = useParams<{ id: string }>();
+
   const router = useRouter();
 
   const {
@@ -16,8 +17,9 @@ export default function NoteDetails() {
     isLoading,
     isError,
   } = useQuery<Note | null>({
-    queryKey: ["note", noteId],
-    queryFn: () => fetchNoteById(noteId),
+    queryKey: ["note", id],
+    queryFn: () => fetchNoteById(id),
+    enabled: !!id,
     refetchOnMount: false,
   });
 
